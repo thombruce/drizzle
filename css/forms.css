@@ -159,7 +159,8 @@ progress:indeterminate {
 button,
 [type="submit"],
 [type="reset"],
-[type="button"] {
+[type="button"],
+.button {
   display: inline-block;
   padding: var(--gutter-sm) var(--gutter-lg);
   font-family: inherit;
@@ -172,6 +173,7 @@ button,
   border-radius: var(--radius);
   cursor: pointer;
   width: auto;
+  text-decoration: none;
   transition: background var(--transition-fast), border-color var(--transition-fast),
               transform var(--transition-fast);
   margin-bottom: 0;
@@ -180,7 +182,8 @@ button,
 button:hover:not(:disabled),
 [type="submit"]:hover:not(:disabled),
 [type="reset"]:hover:not(:disabled),
-[type="button"]:hover:not(:disabled) {
+[type="button"]:hover:not(:disabled),
+.button:hover:not(:disabled) {
   background: var(--color-link-hover);
   border-color: var(--color-link-hover);
 }
@@ -188,7 +191,8 @@ button:hover:not(:disabled),
 button:active:not(:disabled),
 [type="submit"]:active:not(:disabled),
 [type="reset"]:active:not(:disabled),
-[type="button"]:active:not(:disabled) {
+[type="button"]:active:not(:disabled),
+.button:active:not(:disabled) {
   transform: var(--button-press);
 }
 
