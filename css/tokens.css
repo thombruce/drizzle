@@ -17,6 +17,13 @@
   --color-success: var(--color-green);
   --color-info:    var(--color-blue);
 
+  /* Text-tuned yellow/orange — bright hues are unreadable as text on light bg
+     (yellow ~1.1:1, orange ~3:1). Used only by .text-yellow / .text-warning /
+     .text-orange; fills keep the bright hue. Dark mode restores brightness via
+     the matching --dark-color-*-text tokens. */
+  --color-yellow-text: #a16207;
+  --color-orange-text: #c2410c;
+
   /* Surface / text (light theme) */
   --color-bg:         #ffffff;
   --color-surface:    #f6f6f7;
@@ -39,6 +46,8 @@
   --dark-color-border:     #2a2a31;
   --dark-color-link:       #60a5fa;
   --dark-color-link-hover: #a5b4fc;
+  --dark-color-yellow-text: var(--color-yellow);
+  --dark-color-orange-text: var(--color-orange);
 
   --dark-color-selection: color-mix(in srgb, var(--dark-color-link) 25%, transparent);
 

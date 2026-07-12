@@ -1,8 +1,8 @@
 /* Palette utility classes — optional enhancements. */
 
 .text-red    { color: var(--color-red); }
-.text-orange { color: var(--color-orange); }
-.text-yellow { color: var(--color-yellow); }
+.text-orange { color: var(--color-orange-text); }
+.text-yellow { color: var(--color-yellow-text); }
 .text-green  { color: var(--color-green); }
 .text-blue   { color: var(--color-blue); }
 .text-indigo { color: var(--color-indigo); }
@@ -30,7 +30,7 @@
 /* Semantic aliases */
 
 .text-error   { color: var(--color-error); }
-.text-warning { color: var(--color-warning); }
+.text-warning { color: var(--color-yellow-text); }
 .text-success { color: var(--color-success); }
 .text-info    { color: var(--color-info); }
 
