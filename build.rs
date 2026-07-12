@@ -12,11 +12,16 @@ fn main() {
     let out_dir: PathBuf = std::env::var("OUT_DIR").unwrap().into();
     let entry = manifest_dir.join("css").join("drizzle.css");
 
+    // Floor is set by the newest feature the CSS ships unpolyfilled: Lightning
+    // down-levels syntax (nesting) but NOT semantics, so :has(), color-mix(),
+    // popover, and text-wrap: pretty pass through untouched. Pin to the first
+    // versions that support all four or the baseline is a lie.
+    // popover: Chrome 114 / Safari 17 / FF 125. text-wrap: pretty: Safari 17.5.
     let targets = Targets::from(Browsers {
-        chrome: Some(95 << 16),
-        firefox: Some(90 << 16),
-        safari: Some(15 << 16),
-        edge: Some(95 << 16),
+        chrome: Some(117 << 16),
+        firefox: Some(125 << 16),
+        safari: Some(17 << 16 | 5 << 8),
+        edge: Some(117 << 16),
         ..Browsers::default()
     });
 
