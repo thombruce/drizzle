@@ -25,13 +25,16 @@ ul ul ul { list-style: square; }
 dl {
   margin: 0 0 var(--gutter-md);
   display: grid;
-  grid-template-columns: max-content 1fr;
+  /* Cap the term column so a long dt wraps instead of squeezing dd or
+     overflowing; short terms still hug their content. */
+  grid-template-columns: minmax(auto, var(--dl-term-width)) 1fr;
   gap: var(--gutter-xs) var(--gutter-md);
 }
 
 dt {
   font-weight: var(--font-weight-bold);
   color: var(--color-text);
+  overflow-wrap: break-word;
 }
 
 dd {

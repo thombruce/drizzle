@@ -141,6 +141,7 @@
 
   /* Components */
   --alert-tint:          12%;
+  --dl-term-width:       12rem;
   --meter-height:        0.6rem;
   --textarea-min-height: 6rem;
   --breadcrumb-separator: "/";
