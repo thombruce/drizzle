@@ -61,7 +61,6 @@ a:focus-visible {
 :focus-visible {
   outline: var(--border-width) solid var(--color-focus-ring);
   outline-offset: 2px;
-  border-radius: var(--radius-sm);
 }
 
 hr {
