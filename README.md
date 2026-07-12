@@ -78,7 +78,7 @@ Open any file in `demo/` in a browser:
 | `demo/forms.html` | Every input type, validation, buttons |
 | `demo/tables.html` | Simple + captioned + zebra tables |
 | `demo/lists.html` | ul, ol, dl, nested, task lists |
-| `demo/palette.html` | 8 hues + 4 semantic aliases + alerts |
+| `demo/palette.html` | 8 hues + 5 semantic aliases + alerts |
 | `demo/components.html` | details, figure, dialog, cards, buttons |
 
 ## Customising
@@ -107,7 +107,7 @@ Dark-theme values are single-sourced as `--dark-*` tokens. Override one var and 
 | Group | Variables |
 |---|---|
 | Palette | `--color-{red,orange,yellow,green,blue,indigo,violet,pink}` |
-| Semantic | `--color-{error,warning,success,info}` |
+| Semantic | `--color-{error,warning,success,info,question}` |
 | Surface | `--color-{bg,surface,surface-2,text,muted,border,link,link-hover}` |
 | Dark | `--dark-color-{bg,surface,surface-2,text,muted,border,link,link-hover}`, `--dark-shadow{,-sm,-lg}` |
 | Type | `--font-family-{sans,mono,serif,base}`, `--font-size-{xs,sm,base,lg,xl,h1..h6}` |

@@ -12,10 +12,12 @@
   --color-pink:   #ec4899;
 
   /* Semantic aliases */
-  --color-error:   var(--color-red);
-  --color-warning: var(--color-yellow);
-  --color-success: var(--color-green);
-  --color-info:    var(--color-blue);
+  --color-error:    var(--color-red);
+  --color-warning:  var(--color-yellow);
+  --color-success:  var(--color-green);
+  --color-info:     var(--color-blue);
+  /* Ambiguous attention — worth a look, not certainly warning/error. */
+  --color-question: var(--color-violet);
 
   /* Text-tuned yellow/orange — bright hues are unreadable as text on light bg
      (yellow ~1.1:1, orange ~3:1). Used only by .text-yellow / .text-warning /

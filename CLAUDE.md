@@ -46,7 +46,7 @@ Every visible semantic HTML element is styled by a **bare element selector**, ne
 
 ### Theming via CSS variables
 
-All visual values live in `css/tokens.css` as custom properties on `:root` — palette hues, semantic aliases (`--color-error`, `--color-warning`, `--color-success`, `--color-info`), surface/text/border colors, font families, type scale, weights, gutters, borders, radii, shadows, layout widths. Downstream consumers retheme by overriding a single var; no Sass, no build step on their side.
+All visual values live in `css/tokens.css` as custom properties on `:root` — palette hues, semantic aliases (`--color-error`, `--color-warning`, `--color-success`, `--color-info`, `--color-question`), surface/text/border colors, font families, type scale, weights, gutters, borders, radii, shadows, layout widths. Downstream consumers retheme by overriding a single var; no Sass, no build step on their side.
 
 ### Dark mode — two parallel paths
 

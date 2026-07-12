@@ -29,20 +29,23 @@
 
 /* Semantic aliases */
 
-.text-error   { color: var(--color-error); }
-.text-warning { color: var(--color-yellow-text); }
-.text-success { color: var(--color-success); }
-.text-info    { color: var(--color-info); }
+.text-error    { color: var(--color-error); }
+.text-warning  { color: var(--color-yellow-text); }
+.text-success  { color: var(--color-success); }
+.text-info     { color: var(--color-info); }
+.text-question { color: var(--color-question); }
 
-.bg-error   { background: var(--color-error);   color: #fff; }
-.bg-warning { background: var(--color-warning); color: #1c1c1f; }
-.bg-success { background: var(--color-success); color: #fff; }
-.bg-info    { background: var(--color-info);    color: #fff; }
+.bg-error    { background: var(--color-error);    color: #fff; }
+.bg-warning  { background: var(--color-warning);  color: #1c1c1f; }
+.bg-success  { background: var(--color-success);  color: #fff; }
+.bg-info     { background: var(--color-info);     color: #fff; }
+.bg-question { background: var(--color-question); color: #fff; }
 
-.border-error   { border-color: var(--color-error); }
-.border-warning { border-color: var(--color-warning); }
-.border-success { border-color: var(--color-success); }
-.border-info    { border-color: var(--color-info); }
+.border-error    { border-color: var(--color-error); }
+.border-warning  { border-color: var(--color-warning); }
+.border-success  { border-color: var(--color-success); }
+.border-info     { border-color: var(--color-info); }
+.border-question { border-color: var(--color-question); }
 
 /* Tinted alert surface — combines bg tint with semantic border-left. */
 
@@ -60,3 +63,4 @@
 .alert.warning { border-left-color: var(--color-warning); background: color-mix(in srgb, var(--color-warning) 18%,                  var(--color-bg)); }
 .alert.success { border-left-color: var(--color-success); background: color-mix(in srgb, var(--color-success) var(--alert-tint), var(--color-bg)); }
 .alert.info    { border-left-color: var(--color-info);    background: color-mix(in srgb, var(--color-info)    var(--alert-tint), var(--color-bg)); }
+.alert.question { border-left-color: var(--color-question); background: color-mix(in srgb, var(--color-question) var(--alert-tint), var(--color-bg)); }
