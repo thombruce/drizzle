@@ -49,7 +49,7 @@ a {
 }
 
 a:visited {
-  color: var(--color-indigo);
+  color: var(--color-link-visited);
 }
 
 a:hover,

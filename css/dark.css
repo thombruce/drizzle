@@ -11,8 +11,9 @@
     --color-text:       var(--dark-color-text);
     --color-muted:      var(--dark-color-muted);
     --color-border:     var(--dark-color-border);
-    --color-link:       var(--dark-color-link);
-    --color-link-hover: var(--dark-color-link-hover);
+    --color-link:         var(--dark-color-link);
+    --color-link-hover:   var(--dark-color-link-hover);
+    --color-link-visited: var(--dark-color-link-visited);
     --color-yellow-text: var(--dark-color-yellow-text);
     --color-orange-text: var(--dark-color-orange-text);
     --color-selection:  var(--dark-color-selection);
@@ -32,8 +33,9 @@
   --color-text:       var(--dark-color-text);
   --color-muted:      var(--dark-color-muted);
   --color-border:     var(--dark-color-border);
-  --color-link:       var(--dark-color-link);
-  --color-link-hover: var(--dark-color-link-hover);
+  --color-link:         var(--dark-color-link);
+  --color-link-hover:   var(--dark-color-link-hover);
+  --color-link-visited: var(--dark-color-link-visited);
   --color-yellow-text: var(--dark-color-yellow-text);
   --color-orange-text: var(--dark-color-orange-text);
   --color-selection:  var(--dark-color-selection);

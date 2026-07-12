@@ -31,8 +31,9 @@
   --color-text:       #1c1c1f;
   --color-muted:      #6b6b73;
   --color-border:     #e1e1e6;
-  --color-link:       var(--color-blue);
-  --color-link-hover: var(--color-indigo);
+  --color-link:         var(--color-blue);
+  --color-link-hover:   var(--color-indigo);
+  --color-link-visited: var(--color-indigo);
   --color-focus-ring: color-mix(in srgb, var(--color-link) 50%, transparent);
   --color-selection:  color-mix(in srgb, var(--color-link) 25%, transparent);
 
@@ -44,8 +45,9 @@
   --dark-color-text:       #e7e7ea;
   --dark-color-muted:      #9c9ca6;
   --dark-color-border:     #2a2a31;
-  --dark-color-link:       #60a5fa;
-  --dark-color-link-hover: #a5b4fc;
+  --dark-color-link:         #60a5fa;
+  --dark-color-link-hover:   #a5b4fc;
+  --dark-color-link-visited: #a78bfa;
   --dark-color-yellow-text: var(--color-yellow);
   --dark-color-orange-text: var(--color-orange);
 
