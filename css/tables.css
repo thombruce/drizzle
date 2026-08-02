@@ -27,6 +27,17 @@ td {
   vertical-align: top;
 }
 
+td {
+  /* Long unbreakable values (tokens, URLs) wrap instead of forcing the table
+     past its container. Must be `anywhere`, not `break-word`: in auto
+     table-layout the column sizes to the cell's min-content width, and only
+     `anywhere` reduces that intrinsic minimum — `break-word` leaves it, so the
+     table would still overrun `width: 100%` and scroll the page on desktop.
+     Scoped to `td` so header labels (`th`) stay whole words; the data cell
+     does the shrinking. */
+  overflow-wrap: anywhere;
+}
+
 thead th {
   background: var(--color-surface);
   font-weight: var(--font-weight-bold);

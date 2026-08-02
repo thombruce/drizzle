@@ -616,6 +616,10 @@
     vertical-align: top;
   }
 
+  td {
+    overflow-wrap: anywhere;
+  }
+
   thead th {
     background: var(--color-surface);
     font-weight: var(--font-weight-bold);
