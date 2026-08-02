@@ -56,13 +56,13 @@ Both `drizzle_css::CSS` (readable) and `drizzle_css::CSS_MIN` (minified) are ava
 
 ## Build
 
-Requires Rust (stable). The bundler uses Lightning CSS to inline `@import`s, transform modern syntax for target browsers, and emit both readable and minified outputs.
+The compiled CSS in `dist/` is committed, so consuming the library needs no build step — it embeds those files directly. To rebundle after editing `css/`, run the bundler (requires Rust stable; uses Lightning CSS to inline `@import`s, transform modern syntax for target browsers, and emit both readable and minified outputs):
 
 ```sh
-cargo run --release
+cargo run --release --features build --bin drizzle-build
 ```
 
-Produces:
+Produces (commit these):
 
 - `dist/drizzle.css` — bundled, readable
 - `dist/drizzle.min.css` — bundled, minified
@@ -124,11 +124,10 @@ See `css/tokens.css` for the full list and defaults.
 
 ```
 css/             # source modules (entry: drizzle.css)
-src/lib.rs       # library — exposes CSS and CSS_MIN constants
-src/main.rs      # binary — bundles CSS to dist/
-build.rs         # compiles CSS at consumer build time
+src/lib.rs       # library — embeds committed dist/ as CSS and CSS_MIN constants
+src/main.rs      # drizzle-build bin — bundles css/ → dist/ (needs --features build)
 demo/            # demo HTML pages
-dist/            # build output (gitignored)
+dist/            # committed build output (embedded by the library)
 Cargo.toml
 ```
 

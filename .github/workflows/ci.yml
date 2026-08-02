@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  dist-fresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      # Regenerate the committed CSS from css/ and fail if it drifted. Guards
+      # against editing css/ without re-running the bundler before commit.
+      - name: Regenerate dist/
+        run: cargo run --release --features build --bin drizzle-build
+
+      - name: Fail if committed dist/ is stale
+        run: git diff --exit-code dist/

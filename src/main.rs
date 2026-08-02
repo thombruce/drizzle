@@ -1,22 +1,78 @@
 use std::fs;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-/// Writes the CSS bundled at build time (see build.rs) into dist/.
+use lightningcss::bundler::{Bundler, FileProvider};
+use lightningcss::stylesheet::{MinifyOptions, ParserOptions, PrinterOptions};
+use lightningcss::targets::{Browsers, Targets};
+
+/// Bundles css/ → dist/drizzle.css + dist/drizzle.min.css. Run at release time;
+/// the committed dist/ files are what the library embeds (see src/lib.rs), so
+/// consumers never run lightningcss themselves.
 fn main() -> ExitCode {
-    if let Err(e) = write() {
+    if let Err(e) = run() {
         eprintln!("drizzle-build: {e}");
         return ExitCode::FAILURE;
     }
-    println!(
-        "✓ dist/drizzle.css ({} bytes)\n✓ dist/drizzle.min.css ({} bytes)",
-        drizzle_css::CSS.len(),
-        drizzle_css::CSS_MIN.len()
-    );
     ExitCode::SUCCESS
 }
 
-fn write() -> std::io::Result<()> {
-    fs::create_dir_all("dist")?;
-    fs::write("dist/drizzle.css", drizzle_css::CSS)?;
-    fs::write("dist/drizzle.min.css", drizzle_css::CSS_MIN)
+fn run() -> Result<(), String> {
+    let manifest_dir: PathBuf = env!("CARGO_MANIFEST_DIR").into();
+    let entry = manifest_dir.join("css").join("drizzle.css");
+    let dist = manifest_dir.join("dist");
+
+    // Floor is set by the newest feature the CSS ships unpolyfilled: Lightning
+    // down-levels syntax (nesting) but NOT semantics, so :has(), color-mix(),
+    // popover, and text-wrap: pretty pass through untouched. Pin to the first
+    // versions that support all four or the baseline is a lie.
+    // popover: Chrome 114 / Safari 17 / FF 125. text-wrap: pretty: Safari 17.5.
+    let targets = Targets::from(Browsers {
+        chrome: Some(117 << 16),
+        firefox: Some(125 << 16),
+        safari: Some(17 << 16 | 5 << 8),
+        edge: Some(117 << 16),
+        ..Browsers::default()
+    });
+
+    let unmin = bundle(&entry, targets.clone(), false)?;
+    let min = bundle(&entry, targets, true)?;
+
+    fs::create_dir_all(&dist).map_err(|e| format!("create dist/ failed: {e}"))?;
+    fs::write(dist.join("drizzle.css"), &unmin).map_err(|e| format!("write drizzle.css failed: {e}"))?;
+    fs::write(dist.join("drizzle.min.css"), &min)
+        .map_err(|e| format!("write drizzle.min.css failed: {e}"))?;
+
+    println!(
+        "✓ dist/drizzle.css ({} bytes)\n✓ dist/drizzle.min.css ({} bytes)",
+        unmin.len(),
+        min.len()
+    );
+    Ok(())
+}
+
+fn bundle(entry: &Path, targets: Targets, minify: bool) -> Result<String, String> {
+    let fs_provider = FileProvider::new();
+    let mut bundler = Bundler::new(&fs_provider, None, ParserOptions::default());
+    let mut stylesheet = bundler
+        .bundle(entry)
+        .map_err(|e| format!("bundle error: {e}"))?;
+
+    if minify {
+        stylesheet
+            .minify(MinifyOptions {
+                targets: targets.clone(),
+                ..MinifyOptions::default()
+            })
+            .map_err(|e| format!("minify error: {e}"))?;
+    }
+
+    stylesheet
+        .to_css(PrinterOptions {
+            minify,
+            targets,
+            ..PrinterOptions::default()
+        })
+        .map(|r| r.code)
+        .map_err(|e| format!("print error: {e}"))
 }

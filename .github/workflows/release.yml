@@ -19,7 +19,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
 
       - name: Bundle CSS
-        run: cargo run --release --bin drizzle-build
+        run: cargo run --release --features build --bin drizzle-build
 
       - name: Verify artifacts
         run: |

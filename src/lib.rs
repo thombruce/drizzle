@@ -1,5 +1,5 @@
-/// Unminified Drizzle CSS.
-pub const CSS: &str = include_str!(concat!(env!("OUT_DIR"), "/drizzle.css"));
+/// Unminified Drizzle CSS. Regenerate with `cargo run --features build --bin drizzle-build`.
+pub const CSS: &str = include_str!("../dist/drizzle.css");
 
-/// Minified Drizzle CSS.
-pub const CSS_MIN: &str = include_str!(concat!(env!("OUT_DIR"), "/drizzle.min.css"));
+/// Minified Drizzle CSS. Regenerate with `cargo run --features build --bin drizzle-build`.
+pub const CSS_MIN: &str = include_str!("../dist/drizzle.min.css");
