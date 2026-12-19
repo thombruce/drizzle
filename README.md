@@ -69,7 +69,7 @@ Produces (commit these):
 
 ## Demos
 
-Open any file in `demo/` in a browser:
+Live at **[thombruce.github.io/drizzle](https://thombruce.github.io/drizzle/)**, published from `main`. Locally, open any file in `demo/` in a browser:
 
 | File | Showcases |
 |---|---|
