@@ -734,6 +734,10 @@
     border-color: var(--color-error);
   }
 
+  input[aria-invalid="true"]:not(:focus), textarea[aria-invalid="true"]:not(:focus) {
+    border-color: var(--color-error);
+  }
+
   label:has( + :required):after {
     content: " *";
     color: var(--color-error);

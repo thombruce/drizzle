@@ -92,6 +92,14 @@ textarea:user-invalid:not(:focus) {
   border-color: var(--color-error);
 }
 
+/* Server-side validation: :user-invalid never matches on a freshly loaded
+   page, so a server re-rendering a rejected form marks the fields itself.
+   Its own rule, so browsers without :user-invalid still apply it. */
+input[aria-invalid="true"]:not(:focus),
+textarea[aria-invalid="true"]:not(:focus) {
+  border-color: var(--color-error);
+}
+
 label:has(+ :required)::after {
   content: " *";
   color: var(--color-error);
