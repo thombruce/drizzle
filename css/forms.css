@@ -85,8 +85,10 @@ textarea:read-only {
   cursor: default;
 }
 
-input:invalid:not(:focus):not(:placeholder-shown),
-textarea:invalid:not(:focus):not(:placeholder-shown) {
+/* :user-invalid, not :invalid: only after the visitor has interacted, so an
+   untouched empty `required` field isn't flagged on page load. */
+input:user-invalid:not(:focus),
+textarea:user-invalid:not(:focus) {
   border-color: var(--color-error);
 }
 
