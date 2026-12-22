@@ -730,7 +730,11 @@
     cursor: default;
   }
 
-  input:invalid:not(:focus):not(:placeholder-shown), textarea:invalid:not(:focus):not(:placeholder-shown) {
+  input:user-invalid:not(:focus), textarea:user-invalid:not(:focus) {
+    border-color: var(--color-error);
+  }
+
+  input[aria-invalid="true"]:not(:focus), textarea[aria-invalid="true"]:not(:focus) {
     border-color: var(--color-error);
   }
 

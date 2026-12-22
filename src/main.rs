@@ -24,14 +24,15 @@ fn run() -> Result<(), String> {
 
     // Floor is set by the newest feature the CSS ships unpolyfilled: Lightning
     // down-levels syntax (nesting) but NOT semantics, so :has(), color-mix(),
-    // popover, and text-wrap: pretty pass through untouched. Pin to the first
-    // versions that support all four or the baseline is a lie.
+    // popover, text-wrap: pretty, and :user-invalid pass through untouched.
+    // Pin to the first versions that support them all or the baseline is a lie.
     // popover: Chrome 114 / Safari 17 / FF 125. text-wrap: pretty: Safari 17.5.
+    // :user-invalid: Chrome/Edge 119.
     let targets = Targets::from(Browsers {
-        chrome: Some(117 << 16),
+        chrome: Some(119 << 16),
         firefox: Some(125 << 16),
         safari: Some(17 << 16 | 5 << 8),
-        edge: Some(117 << 16),
+        edge: Some(119 << 16),
         ..Browsers::default()
     });
 
