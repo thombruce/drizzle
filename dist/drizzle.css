@@ -659,6 +659,10 @@
     display: block;
   }
 
+  form:not(:has(input:not([type="hidden"], [type="submit"], [type="reset"], [type="button"], [type="image"]), select, textarea)) {
+    display: inline;
+  }
+
   fieldset {
     border: var(--border-width-thin) var(--border-style) var(--color-border);
     border-radius: var(--radius);
@@ -1045,6 +1049,30 @@
     background: var(--color-surface);
     color: var(--color-text);
     border-color: var(--color-border);
+  }
+
+  .button-link {
+    padding: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: var(--color-link);
+    background: none;
+    border-color: #0000;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+    text-decoration-thickness: 1px;
+  }
+
+  .button-link:hover:not(:disabled) {
+    color: var(--color-link-hover);
+    background: none;
+    border-color: #0000;
+    text-decoration-thickness: 2px;
+  }
+
+  .button-link:active:not(:disabled) {
+    transform: none;
   }
 
   .badge {

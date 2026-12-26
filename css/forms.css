@@ -4,6 +4,17 @@ form {
   display: block;
 }
 
+/* An action form: only buttons (plus hidden inputs), such as Log out or a
+   Delete beside a list item or table row. It sits inline with the text
+   around it rather than taking a line of its own. */
+form:not(:has(
+  input:not([type="hidden"], [type="submit"], [type="reset"], [type="button"], [type="image"]),
+  select,
+  textarea
+)) {
+  display: inline;
+}
+
 fieldset {
   border: var(--border-width-thin) var(--border-style) var(--color-border);
   border-radius: var(--radius);
