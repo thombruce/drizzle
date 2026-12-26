@@ -71,7 +71,30 @@
     <button class="button-outline">Outline</button>
     <button class="button-ghost">Ghost</button>
     <button disabled>Disabled</button>
+    <button class="button-link">Link</button>
   </p>
+
+  <h2>Action forms</h2>
+  <p>A form holding only buttons (and hidden inputs) sits inline, so a POST action can live in a nav, a list or a table row.</p>
+  <nav>
+    <a href="#">Home</a> · <a href="#">Book</a> · Signed in as <strong>ada</strong> ·
+    <form method="post" action="#"><button class="button-link">Log out</button></form>
+  </nav>
+  <ul style="margin-top: var(--gutter-md)">
+    <li>ssh-ed25519 AAAA…k3Fq laptop <form method="post" action="#"><input type="hidden" name="id" value="1"><button class="button-outline">Remove</button></form></li>
+    <li>ssh-ed25519 AAAA…9xPw desktop <form method="post" action="#"><input type="hidden" name="id" value="2"><button class="button-outline">Remove</button></form></li>
+  </ul>
+  <table>
+    <thead><tr><th>Entry</th><th>Signed</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>Hello from ada</td><td>2026-12-26</td><td><form method="post" action="#"><button>Delete</button></form></td></tr>
+    </tbody>
+  </table>
+  <form method="post" action="#">
+    <label for="msg">A form with fields stays a block</label>
+    <input id="msg" name="msg">
+    <button>Send</button>
+  </form>
 
   <h2>Aside</h2>
   <p>Main content flows here as normal prose.</p>
