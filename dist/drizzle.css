@@ -1058,16 +1058,15 @@
     line-height: inherit;
     color: var(--color-link);
     background: none;
-    border-color: #0000;
+    border: 0;
     text-decoration: underline;
     text-underline-offset: .15em;
     text-decoration-thickness: 1px;
   }
 
-  .button-link:hover:not(:disabled) {
+  .button-link:hover:not(:disabled), .button-link:focus-visible {
     color: var(--color-link-hover);
     background: none;
-    border-color: #0000;
     text-decoration-thickness: 2px;
   }
 

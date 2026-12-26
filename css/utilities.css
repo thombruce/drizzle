@@ -95,16 +95,16 @@
   line-height: inherit;
   color: var(--color-link);
   background: transparent;
-  border-color: transparent;
+  border: 0;
   text-decoration: underline;
   text-underline-offset: 0.15em;
   text-decoration-thickness: 1px;
 }
 
-.button-link:hover:not(:disabled) {
+.button-link:hover:not(:disabled),
+.button-link:focus-visible {
   color: var(--color-link-hover);
   background: transparent;
-  border-color: transparent;
   text-decoration-thickness: 2px;
 }
 
