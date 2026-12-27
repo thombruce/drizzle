@@ -63,6 +63,14 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
+/* <main> focused by script (Sherwood's htmx moves focus there after a page
+   swap, as a page load would): not a control, so no ring around the whole
+   page. Only <main>: widgets moving focus between tabindex="-1" items need
+   their rings. */
+main[tabindex="-1"]:focus {
+  outline: none;
+}
+
 hr {
   border: 0;
   border-top: var(--border-width-thin) var(--border-style) var(--color-border);
