@@ -53,10 +53,21 @@
   </dl>
 
   <h2>Task list</h2>
-  <ul style="list-style:none;padding-left:0">
+  <p>A list whose items start with a checkbox drops its bullets: no class needed. Markdown's <code>- [ ] item</code> renders this shape.</p>
+  <ul>
+    <li><input type="checkbox" disabled checked> Build bundler</li>
+    <li><input type="checkbox" disabled checked> Write tokens</li>
+    <li><input type="checkbox" disabled> Write tests
+      <ul>
+        <li><input type="checkbox" disabled checked> Lists</li>
+        <li><input type="checkbox" disabled> Forms</li>
+      </ul>
+    </li>
+    <li><input type="checkbox" disabled> Publish</li>
+  </ul>
+  <p>The checkbox can also start a label, or a form that saves each tick:</p>
+  <ul>
     <li><label><input type="checkbox" checked> Build bundler</label></li>
-    <li><label><input type="checkbox" checked> Write tokens</label></li>
-    <li><label><input type="checkbox"> Write tests</label></li>
     <li><label><input type="checkbox"> Publish</label></li>
   </ul>
 

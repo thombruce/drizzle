@@ -145,6 +145,7 @@
   --alert-tint:          12%;
   --dl-term-width:       12rem;
   --meter-height:        0.6rem;
+  --icon-size:           1.25em;
   --textarea-min-height: 6rem;
   --breadcrumb-separator: "/";
 }

@@ -5,6 +5,7 @@ A classless-first CSS framework driven by CSS variables, bundled with the Rust [
 - **Classless by default** — bare semantic HTML renders well with zero classes or IDs.
 - **Variables everywhere** — every color, size, weight, gutter, border, and radius is a CSS custom property. Override one to retheme.
 - **Dark mode** — auto via `prefers-color-scheme`, with `.dark` / `.light` overrides for manual toggling.
+- **Matched by structure** — patterns are recognised from the markup itself: a button-only form sits inline, a list whose items start with a checkbox (a Markdown task list) drops its bullets, an SVG in a button sits in the line, and a button holding only an icon (named by `aria-label`) is quiet.
 - **Tiny** — single file, no runtime, no JS, no dependencies for consumers.
 
 ## Quick start
@@ -117,8 +118,11 @@ Dark-theme values are single-sourced as `--dark-*` tokens. Override one var and 
 | Radius | `--radius-{sm,,lg,full}` |
 | Shadow | `--shadow-{sm,,lg}` |
 | Layout | `--container-width`, `--content-width` |
+| Icons | `--icon-size` |
 
 See `css/tokens.css` for the full list and defaults.
+
+Drizzle's rules sit in cascade layers, so styles of your own that aren't in a layer win over them, whatever their specificity.
 
 ## Project layout
 

@@ -97,3 +97,15 @@ dialog::backdrop {
   background: var(--backdrop-bg);
   backdrop-filter: var(--backdrop-blur);
 }
+
+/* Icons: an SVG in a button, link, label or summary (inline, or an
+   <svg><use href="sprite.svg#name"/></svg>) sits in the line, sized to the
+   text (--icon-size) and coloured by it where the icon uses currentColor. */
+:is(button, a, label, summary, [type="button"], [type="submit"]) > svg {
+  display: inline-block;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  max-width: none;
+  vertical-align: -0.25em;
+  flex-shrink: 0;
+}

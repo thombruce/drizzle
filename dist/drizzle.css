@@ -107,6 +107,7 @@
     --alert-tint: 12%;
     --dl-term-width: 12rem;
     --meter-height: .6rem;
+    --icon-size: 1.25em;
     --textarea-min-height: 6rem;
     --breadcrumb-separator: "/";
   }
@@ -591,6 +592,15 @@
     margin-right: var(--gutter-xs);
     color: var(--color-muted);
   }
+
+  :is(ul, ol):has( > li > input[type="checkbox"]:first-child,  > li > :is(label, form):first-child > input[type="checkbox"]:first-child) {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  li > :is(ul, ol):has( > li > input[type="checkbox"]:first-child,  > li > :is(label, form):first-child > input[type="checkbox"]:first-child) {
+    padding-left: var(--gutter-lg);
+  }
 }
 
 @layer tables {
@@ -835,6 +845,20 @@
     transform: var(--button-press);
   }
 
+  button[aria-label]:has( > svg:only-child) {
+    padding: var(--gutter-xs);
+    line-height: 1;
+    color: var(--color-muted);
+    background: none;
+    border-color: #0000;
+  }
+
+  button[aria-label]:has( > svg:only-child):hover:not(:disabled) {
+    color: var(--color-text);
+    background: var(--color-surface);
+    border-color: #0000;
+  }
+
   [type="reset"] {
     background: var(--color-surface);
     color: var(--color-text);
@@ -961,6 +985,15 @@
   [popover]::backdrop {
     background: var(--backdrop-bg);
     backdrop-filter: var(--backdrop-blur);
+  }
+
+  :is(button, a, label, summary, [type="button"], [type="submit"]) > svg {
+    display: inline-block;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    max-width: none;
+    vertical-align: -.25em;
+    flex-shrink: 0;
   }
 }
 
