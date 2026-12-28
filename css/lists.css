@@ -58,13 +58,13 @@ nav[aria-label~="breadcrumb"] ol li + li::before {
 }
 
 /* Checklists: a list whose items start with a checkbox, such as a Markdown
-   task list (`- [ ] item` renders <li><input type="checkbox" disabled> item),
-   or one whose checkbox is first in a label or a form (a list that saves
-   each tick). Matched by structure, no class needed: the boxes replace the
+   task list (`- [ ] item` renders <li><input type="checkbox" disabled> item,
+   or <li><p><input …> item</p> when the list is loose), or one whose
+   checkbox is first in a label or a form (a list that saves each tick). Matched by structure, no class needed: the boxes replace the
    bullets, and a nested checklist keeps its indent. */
 :is(ul, ol):has(
   > li > input[type="checkbox"]:first-child,
-  > li > :is(label, form):first-child > input[type="checkbox"]:first-child
+  > li > :is(label, form, p):first-child > input[type="checkbox"]:first-child
 ) {
   list-style: none;
   padding-left: 0;
@@ -72,7 +72,7 @@ nav[aria-label~="breadcrumb"] ol li + li::before {
 
 li > :is(ul, ol):has(
   > li > input[type="checkbox"]:first-child,
-  > li > :is(label, form):first-child > input[type="checkbox"]:first-child
+  > li > :is(label, form, p):first-child > input[type="checkbox"]:first-child
 ) {
   padding-left: var(--gutter-lg);
 }

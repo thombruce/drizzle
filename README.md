@@ -84,24 +84,27 @@ Live at **[drizzle.thombruce.com](https://drizzle.thombruce.com/)**, published f
 
 ## Customising
 
-Override any variable on `:root` (or any scope):
+Override any variable on `:root`, inside `@layer tokens` (in a stylesheet loaded after Drizzle's):
 
 ```css
-:root {
-  --color-link: #ff6b6b;
-  --radius: 0;
-  --font-family-base: "Inter", system-ui, sans-serif;
+@layer tokens {
+  :root {
+    --color-link: #ff6b6b;
+    --radius: 0;
+    --font-family-base: "Inter", system-ui, sans-serif;
+  }
 }
 ```
 
-Dark-theme values are single-sourced as `--dark-*` tokens. Override one var and both the OS-driven and `.dark`-toggled paths pick it up:
+Dark-theme values are single-sourced as `--dark-*` tokens, which dark mode swaps in for the light ones. Override one and both the OS-driven and `.dark`-toggled paths pick it up; these needn't be in a layer:
 
 ```css
 :root {
-  --color-link:      #ff6b6b;   /* light theme */
-  --dark-color-link: #ff9b9b;   /* dark theme  */
+  --dark-color-link: #ff9b9b;
 }
 ```
+
+Why the layer: Drizzle's rules sit in cascade layers, and dark mode's swap (`--color-link: var(--dark-color-link)`) is in the `dark` layer, after `tokens`. A light override in `@layer tokens` loses to that swap, as it should. Outside any layer it would beat the swap too, and dark mode would keep your light colours.
 
 ### Variable reference (summary)
 
@@ -122,7 +125,7 @@ Dark-theme values are single-sourced as `--dark-*` tokens. Override one var and 
 
 See `css/tokens.css` for the full list and defaults.
 
-Drizzle's rules sit in cascade layers, so styles of your own that aren't in a layer win over them, whatever their specificity.
+For anything other than the variables, styles of your own that aren't in a layer win over Drizzle's, whatever their specificity.
 
 ## Project layout
 

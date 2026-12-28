@@ -593,12 +593,12 @@
     color: var(--color-muted);
   }
 
-  :is(ul, ol):has( > li > input[type="checkbox"]:first-child,  > li > :is(label, form):first-child > input[type="checkbox"]:first-child) {
+  :is(ul, ol):has( > li > input[type="checkbox"]:first-child,  > li > :is(label, form, p):first-child > input[type="checkbox"]:first-child) {
     list-style: none;
     padding-left: 0;
   }
 
-  li > :is(ul, ol):has( > li > input[type="checkbox"]:first-child,  > li > :is(label, form):first-child > input[type="checkbox"]:first-child) {
+  li > :is(ul, ol):has( > li > input[type="checkbox"]:first-child,  > li > :is(label, form, p):first-child > input[type="checkbox"]:first-child) {
     padding-left: var(--gutter-lg);
   }
 }
