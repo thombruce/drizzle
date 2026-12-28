@@ -217,6 +217,24 @@ button:active:not(:disabled),
   transform: var(--button-press);
 }
 
+/* An icon button: an aria-label (its name, as an icon has no text) and
+   just an SVG. Quiet beside the text it acts on, such as the delete or move
+   buttons in a list row; the label is what tells it from a button with an
+   icon and visible text, which CSS can't see. */
+button[aria-label]:has(> svg:only-child) {
+  padding: var(--gutter-xs);
+  line-height: 1;
+  color: var(--color-muted);
+  background: transparent;
+  border-color: transparent;
+}
+
+button[aria-label]:has(> svg:only-child):hover:not(:disabled) {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-color: transparent;
+}
+
 [type="reset"] {
   background: var(--color-surface);
   color: var(--color-text);
