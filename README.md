@@ -6,6 +6,8 @@ A classless-first CSS framework driven by CSS variables, bundled with the Rust [
 - **Variables everywhere** — every color, size, weight, gutter, border, and radius is a CSS custom property. Override one to retheme.
 - **Dark mode** — auto via `prefers-color-scheme`, with `.dark` / `.light` overrides for manual toggling.
 - **Matched by structure** — patterns are recognised from the markup itself: a button-only form sits inline, a list whose items start with a checkbox (a Markdown task list) drops its bullets, an SVG in a button sits in the line, and a button holding only an icon (named by `aria-label`) is quiet.
+- **Tables are plain** — add `.striped` for zebra rows and `.hover` for a row tint under the pointer; a cell with `aria-current="date"` is marked as today.
+- **`.wide`** — breaks an element out of the reading column, up to `--container-width` and centred on its parent (a calendar, a wide table); use it on a child of the reading column, as inside a narrow or off-centre parent (a grid cell) it spills off the left edge. On `body`, widens the whole page.
 - **Tiny** — single file, no runtime, no JS, no dependencies for consumers.
 
 ## Quick start
@@ -111,7 +113,7 @@ Why the layer: Drizzle's rules sit in cascade layers, and dark mode's swap (`--c
 | Group | Variables |
 |---|---|
 | Palette | `--color-{red,orange,yellow,green,blue,indigo,violet,pink}` |
-| Semantic | `--color-{error,warning,success,info,question}` |
+| Semantic | `--color-{error,warning,success,info,question}`, `--color-error-text` (the error red, readable as text) |
 | Surface | `--color-{bg,surface,surface-2,text,muted,border,link,link-hover,on-link}` |
 | Dark | `--dark-color-{bg,surface,surface-2,text,muted,border,link,link-hover,on-link}`, `--dark-shadow{,-sm,-lg}` |
 | Type | `--font-family-{sans,mono,serif,base}`, `--font-size-{xs,sm,base,lg,xl,h1..h6}` |
@@ -126,6 +128,8 @@ Why the layer: Drizzle's rules sit in cascade layers, and dark mode's swap (`--c
 See `css/tokens.css` for the full list and defaults.
 
 For anything other than the variables, styles of your own that aren't in a layer win over Drizzle's, whatever their specificity.
+
+Variables built from others (`--color-error-text` from `--color-error` and `--color-text`, `--color-error` from `--color-red`) are worked out on `:root`. Override the inputs on `:root` and the derived ones follow; override them on a nested element (a `.card`) and only rules using the input directly change there.
 
 ## Project layout
 

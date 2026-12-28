@@ -17,6 +17,12 @@
     line-height: 1.5;
   }
 
+  /* The page is the column in print: nothing breaks out of it. */
+  .wide {
+    width: 100%;
+    margin-inline: 0;
+  }
+
   header > nav,
   aside,
   dialog,

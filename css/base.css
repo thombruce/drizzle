@@ -112,6 +112,11 @@ header > nav {
   flex-wrap: wrap;
 }
 
+/* Today, wherever it's marked (a date in a list, a calendar cell). */
+[aria-current="date"] {
+  font-weight: var(--font-weight-bold);
+}
+
 nav a[aria-current],
 nav a[aria-current="page"] {
   color: var(--color-text);

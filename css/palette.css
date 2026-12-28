@@ -29,7 +29,7 @@
 
 /* Semantic aliases */
 
-.text-error    { color: var(--color-error); }
+.text-error    { color: var(--color-error-text); }
 .text-warning  { color: var(--color-yellow-text); }
 .text-success  { color: var(--color-success); }
 .text-info     { color: var(--color-info); }

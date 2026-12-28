@@ -23,6 +23,10 @@
      (yellow ~1.1:1, orange ~3:1). Used only by .text-yellow / .text-warning /
      .text-orange; fills keep the bright hue. Dark mode restores brightness via
      the matching --dark-color-*-text tokens. */
+  /* Text in the error colour: the red mixed towards the text colour, so it
+     reads at 4.5:1 or better on the background in both themes (the plain
+     red is 3.9:1 on white). It follows --color-text, so needs no dark twin. */
+  --color-error-text: color-mix(in srgb, var(--color-error) 70%, var(--color-text));
   --color-yellow-text: #a16207;
   --color-orange-text: #c2410c;
 
