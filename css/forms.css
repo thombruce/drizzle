@@ -188,7 +188,7 @@ button,
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-tight);
-  color: #fff;
+  color: var(--color-on-link);
   background: var(--color-link);
   border: var(--border-width-thin) var(--border-style) var(--color-link);
   border-radius: var(--radius);

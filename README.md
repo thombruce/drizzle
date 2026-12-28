@@ -112,8 +112,8 @@ Why the layer: Drizzle's rules sit in cascade layers, and dark mode's swap (`--c
 |---|---|
 | Palette | `--color-{red,orange,yellow,green,blue,indigo,violet,pink}` |
 | Semantic | `--color-{error,warning,success,info,question}` |
-| Surface | `--color-{bg,surface,surface-2,text,muted,border,link,link-hover}` |
-| Dark | `--dark-color-{bg,surface,surface-2,text,muted,border,link,link-hover}`, `--dark-shadow{,-sm,-lg}` |
+| Surface | `--color-{bg,surface,surface-2,text,muted,border,link,link-hover,on-link}` |
+| Dark | `--dark-color-{bg,surface,surface-2,text,muted,border,link,link-hover,on-link}`, `--dark-shadow{,-sm,-lg}` |
 | Type | `--font-family-{sans,mono,serif,base}`, `--font-size-{xs,sm,base,lg,xl,h1..h6}` |
 | Weight | `--font-weight-{light,normal,medium,bold,heading}` |
 | Spacing | `--gutter-{xs,sm,md,lg,xl,2xl}` |

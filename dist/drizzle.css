@@ -31,6 +31,7 @@
     --color-link: var(--color-blue);
     --color-link-hover: var(--color-indigo);
     --color-link-visited: var(--color-indigo);
+    --color-on-link: #fff;
     --color-focus-ring: color-mix(in srgb, var(--color-link) 50%, transparent);
     --color-selection: color-mix(in srgb, var(--color-link) 25%, transparent);
     --dark-color-bg: #0e0e10;
@@ -42,6 +43,7 @@
     --dark-color-link: #60a5fa;
     --dark-color-link-hover: #a5b4fc;
     --dark-color-link-visited: #a78bfa;
+    --dark-color-on-link: #0e0e10;
     --dark-color-yellow-text: var(--color-yellow);
     --dark-color-orange-text: var(--color-orange);
     --dark-color-selection: color-mix(in srgb, var(--dark-color-link) 25%, transparent);
@@ -126,6 +128,7 @@
       --color-link: var(--dark-color-link);
       --color-link-hover: var(--dark-color-link-hover);
       --color-link-visited: var(--dark-color-link-visited);
+      --color-on-link: var(--dark-color-on-link);
       --color-yellow-text: var(--dark-color-yellow-text);
       --color-orange-text: var(--dark-color-orange-text);
       --color-selection: var(--dark-color-selection);
@@ -146,6 +149,7 @@
     --color-link: var(--dark-color-link);
     --color-link-hover: var(--dark-color-link-hover);
     --color-link-visited: var(--dark-color-link-visited);
+    --color-on-link: var(--dark-color-on-link);
     --color-yellow-text: var(--dark-color-yellow-text);
     --color-orange-text: var(--dark-color-orange-text);
     --color-selection: var(--dark-color-selection);
@@ -824,7 +828,7 @@
     font-size: var(--font-size-base);
     font-weight: var(--font-weight-medium);
     line-height: var(--line-height-tight);
-    color: #fff;
+    color: var(--color-on-link);
     background: var(--color-link);
     border: var(--border-width-thin) var(--border-style) var(--color-link);
     border-radius: var(--radius);
@@ -1073,7 +1077,7 @@
 
   .button-outline:hover:not(:disabled) {
     background: var(--color-link);
-    color: #fff;
+    color: var(--color-on-link);
   }
 
   .button-ghost {
