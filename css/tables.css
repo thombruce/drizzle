@@ -44,12 +44,11 @@ thead th {
   border-bottom: var(--border-width) var(--border-style) var(--color-border);
 }
 
-tbody tr:nth-child(even) {
-  background: color-mix(in srgb, var(--color-surface) 60%, transparent);
-}
-
-tbody tr:hover {
-  background: var(--color-surface);
+/* Today, in a calendar or schedule: the cell marked aria-current="date". */
+td[aria-current="date"],
+th[aria-current="date"] {
+  background: color-mix(in srgb, var(--color-link) 12%, var(--color-bg));
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-link);
 }
 
 tbody tr:last-child td {
