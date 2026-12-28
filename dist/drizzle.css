@@ -28,9 +28,9 @@
     --color-text: #1c1c1f;
     --color-muted: #6b6b73;
     --color-border: #e1e1e6;
-    --color-link: var(--color-blue);
-    --color-link-hover: var(--color-indigo);
-    --color-link-visited: var(--color-indigo);
+    --color-link: #2563eb;
+    --color-link-hover: #4f46e5;
+    --color-link-visited: #4f46e5;
     --color-on-link: #fff;
     --color-focus-ring: color-mix(in srgb, var(--color-link) 50%, transparent);
     --color-selection: color-mix(in srgb, var(--color-link) 25%, transparent);
