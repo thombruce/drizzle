@@ -1017,6 +1017,12 @@
     margin-inline: calc((100% - var(--wide)) / 2);
   }
 
+  body.wide {
+    width: auto;
+    max-width: var(--container-width);
+    margin-inline: auto;
+  }
+
   .narrow {
     max-width: var(--content-width);
   }
@@ -1217,6 +1223,11 @@
       padding: 0;
       font-size: 12pt;
       line-height: 1.5;
+    }
+
+    .wide {
+      width: 100%;
+      margin-inline: 0;
     }
 
     header > nav, aside, dialog, .skeleton {

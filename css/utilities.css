@@ -6,14 +6,24 @@
   padding-inline: var(--gutter-lg);
 }
 
-/* Wider than the reading column: up to --container-width, centred on the
-   page, for a calendar, a dashboard or a wide table inside a page whose
-   prose keeps its measure. On body itself, it widens the whole page. */
+/* Wider than the reading column: up to --container-width, centred on its
+   parent, for a calendar, a dashboard or a wide table inside a page whose
+   prose keeps its measure. Use it on a child of the reading column (or of a
+   full-width wrapper): inside a narrow or off-centre parent, a grid cell
+   say, it would spill off the left edge. On body, it widens the page. */
 .wide {
   --wide: min(var(--container-width), 100vw - 2 * var(--gutter-lg));
   width: var(--wide);
   max-width: none;
   margin-inline: calc((100% - var(--wide)) / 2);
+}
+
+/* On body, the page itself: its own padding is the gutter, so it widens as
+   before rather than breaking out (which would apply the gutter twice). */
+body.wide {
+  width: auto;
+  max-width: var(--container-width);
+  margin-inline: auto;
 }
 
 .narrow {

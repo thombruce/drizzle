@@ -7,7 +7,7 @@ A classless-first CSS framework driven by CSS variables, bundled with the Rust [
 - **Dark mode** — auto via `prefers-color-scheme`, with `.dark` / `.light` overrides for manual toggling.
 - **Matched by structure** — patterns are recognised from the markup itself: a button-only form sits inline, a list whose items start with a checkbox (a Markdown task list) drops its bullets, an SVG in a button sits in the line, and a button holding only an icon (named by `aria-label`) is quiet.
 - **Tables are plain** — add `.striped` for zebra rows and `.hover` for a row tint under the pointer; a cell with `aria-current="date"` is marked as today.
-- **`.wide`** — breaks an element out of the reading column, up to `--container-width` and centred (a calendar, a wide table); on `body`, widens the whole page.
+- **`.wide`** — breaks an element out of the reading column, up to `--container-width` and centred on its parent (a calendar, a wide table); use it on a child of the reading column, as inside a narrow or off-centre parent (a grid cell) it spills off the left edge. On `body`, widens the whole page.
 - **Tiny** — single file, no runtime, no JS, no dependencies for consumers.
 
 ## Quick start
@@ -128,6 +128,8 @@ Why the layer: Drizzle's rules sit in cascade layers, and dark mode's swap (`--c
 See `css/tokens.css` for the full list and defaults.
 
 For anything other than the variables, styles of your own that aren't in a layer win over Drizzle's, whatever their specificity.
+
+Variables built from others (`--color-error-text` from `--color-error` and `--color-text`, `--color-error` from `--color-red`) are worked out on `:root`. Override the inputs on `:root` and the derived ones follow; override them on a nested element (a `.card`) and only rules using the input directly change there.
 
 ## Project layout
 
