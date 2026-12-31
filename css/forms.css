@@ -99,6 +99,7 @@ textarea:read-only {
 /* :user-invalid, not :invalid: only after the visitor has interacted, so an
    untouched empty `required` field isn't flagged on page load. */
 input:user-invalid:not(:focus),
+select:user-invalid:not(:focus),
 textarea:user-invalid:not(:focus) {
   border-color: var(--color-error);
 }
@@ -107,6 +108,7 @@ textarea:user-invalid:not(:focus) {
    page, so a server re-rendering a rejected form marks the fields itself.
    Its own rule, so browsers without :user-invalid still apply it. */
 input[aria-invalid="true"]:not(:focus),
+select[aria-invalid="true"]:not(:focus),
 textarea[aria-invalid="true"]:not(:focus) {
   border-color: var(--color-error);
 }
