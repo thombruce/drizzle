@@ -46,6 +46,8 @@
      light, so its text is dark. */
   --color-on-link:      #ffffff;
   --color-focus-ring: color-mix(in srgb, var(--color-link) 50%, transparent);
+  /* A refused field's focus ring, as strong as the usual one. */
+  --color-error-ring: color-mix(in srgb, var(--color-error) 50%, transparent);
   --color-selection:  color-mix(in srgb, var(--color-link) 25%, transparent);
 
   /* Surface / text (dark theme defaults — applied via dark.css triggers).

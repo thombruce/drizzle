@@ -85,7 +85,7 @@
       <label for="invalid-input">Invalid input (edit it, then leave the field)</label>
       <input id="invalid-input" type="email" placeholder="not-an-email" value="bad">
 
-      <label for="server-invalid-input">Rejected by the server (<code>aria-invalid="true"</code>)</label>
+      <label for="server-invalid-input">Rejected by the server (<code>aria-invalid="true"</code>: marked while focused too)</label>
       <input id="server-invalid-input" type="text" value="taken-username" aria-invalid="true">
 
       <label><input id="indet-check" type="checkbox"> Indeterminate checkbox (set via JS)</label>
@@ -98,6 +98,8 @@
       <button type="button" class="button-ghost">Ghost</button>
       <button type="button" disabled>Disabled</button>
     </p>
+
+    <p>A link after a button, as in "Save · Cancel": <button type="submit">Save</button> <a href="#">Cancel</a></p>
   </form>
 
   <h2>Progress + meter</h2>
