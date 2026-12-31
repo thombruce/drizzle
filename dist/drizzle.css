@@ -34,6 +34,7 @@
     --color-link-visited: #4f46e5;
     --color-on-link: #fff;
     --color-focus-ring: color-mix(in srgb, var(--color-link) 50%, transparent);
+    --color-error-ring: color-mix(in srgb, var(--color-error) 50%, transparent);
     --color-selection: color-mix(in srgb, var(--color-link) 25%, transparent);
     --dark-color-bg: #0e0e10;
     --dark-color-surface: #17171a;
@@ -763,7 +764,7 @@
   }
 
   input[aria-invalid="true"]:focus, select[aria-invalid="true"]:focus, textarea[aria-invalid="true"]:focus {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-error) 35%, transparent);
+    box-shadow: 0 0 0 3px var(--color-error-ring);
   }
 
   label:has( + :required):after {
@@ -863,7 +864,7 @@
     border-color: #0000;
   }
 
-  button[aria-label]:has( > svg:only-child):hover:not(:disabled) {
+  button[aria-label]:has( > svg:only-child):is(:hover, :focus-visible):not(:disabled) {
     color: var(--color-text);
     background: var(--color-surface);
     border-color: #0000;
@@ -874,15 +875,18 @@
     padding: var(--gutter-xs);
     color: var(--color-muted);
     text-decoration: none;
+    background: none;
+    border-color: #0000;
     border-radius: var(--radius);
   }
 
-  a[aria-label]:has( > svg:only-child):hover {
+  a[aria-label]:has( > svg:only-child):is(:hover, :focus-visible) {
     color: var(--color-text);
     background: var(--color-surface);
+    border-color: #0000;
   }
 
-  form :is(button, [type="submit"]) + a {
+  form :is(button, input:is([type="submit"], [type="reset"], [type="button"])) + a {
     margin-left: var(--gutter-sm);
   }
 
