@@ -106,11 +106,20 @@ textarea:user-invalid:not(:focus) {
 
 /* Server-side validation: :user-invalid never matches on a freshly loaded
    page, so a server re-rendering a rejected form marks the fields itself.
-   Its own rule, so browsers without :user-invalid still apply it. */
-input[aria-invalid="true"]:not(:focus),
-select[aria-invalid="true"]:not(:focus),
-textarea[aria-invalid="true"]:not(:focus) {
+   Its own rule, so browsers without :user-invalid still apply it. Marked
+   while focused too, unlike :user-invalid (which mustn't flash red while
+   typing): a server focuses the field it refused, which is where the cue
+   matters most, so its focus ring takes the error colour. */
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
   border-color: var(--color-error);
+}
+
+input[aria-invalid="true"]:focus,
+select[aria-invalid="true"]:focus,
+textarea[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-error) 35%, transparent);
 }
 
 label:has(+ :required)::after {
@@ -235,6 +244,26 @@ button[aria-label]:has(> svg:only-child):hover:not(:disabled) {
   color: var(--color-text);
   background: var(--color-surface);
   border-color: transparent;
+}
+
+/* An icon link likewise (an edit pencil in a list row): an aria-label and
+   just an SVG, quiet, with no underline. */
+a[aria-label]:has(> svg:only-child) {
+  display: inline-flex;
+  padding: var(--gutter-xs);
+  color: var(--color-muted);
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+a[aria-label]:has(> svg:only-child):hover {
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+/* "Save · Cancel": a link after a form's button, a little apart. */
+form :is(button, [type="submit"]) + a {
+  margin-left: var(--gutter-sm);
 }
 
 [type="reset"] {
