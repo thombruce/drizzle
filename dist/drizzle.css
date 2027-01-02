@@ -728,6 +728,22 @@
     resize: vertical;
   }
 
+  input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]) {
+    appearance: none;
+    min-width: 0;
+    min-height: calc(var(--font-size-base) * var(--line-height-tight)
+    + 2 * var(--gutter-sm) + 2 * var(--border-width-thin));
+  }
+
+  input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"])::-webkit-date-and-time-value {
+    margin: 0;
+    text-align: start;
+  }
+
+  input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"])::-webkit-datetime-edit-fields-wrapper {
+    padding-block: 0;
+  }
+
   select {
     appearance: none;
     background-image: linear-gradient(45deg, transparent 50%, var(--color-muted) 50%),
