@@ -67,25 +67,39 @@ textarea {
    give the control a minimum width of its own, its own height and a
    centred value: it outgrows a narrow column and stands taller than the
    inputs around it. Drawn as the others are instead (the picker still
-   opens on tap), at least one line high, as an empty one otherwise
-   collapses, and its value at the start. */
+   opens on tap), their padding and border then applying as set. The
+   WebKit parts below follow Tailwind's preflight. */
 input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]) {
   appearance: none;
   min-width: 0;
-  min-height: calc(
-    var(--font-size-base) * var(--line-height-tight)
-    + 2 * var(--gutter-sm) + 2 * var(--border-width-thin)
-  );
 }
 
+/* iOS: the value as the input's text is aligned, not centred, and a line
+   high even when empty (it collapses without native appearance). */
 input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"])::-webkit-date-and-time-value {
   margin: 0;
-  text-align: start;
+  min-height: 1lh;
+  text-align: inherit;
 }
 
-/* Chromium pads the fields inside by 1px above and below: 2px taller than
-   a text input without this. */
-input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"])::-webkit-datetime-edit-fields-wrapper {
+/* Desktop Safari: the height held with the input `display: block`. */
+input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"])::-webkit-datetime-edit {
+  display: inline-flex;
+}
+
+/* Chromium and Safari pad the fields and the picker icon above and below:
+   a date or time input 2-3px taller than a text input without this. */
+input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"])::-webkit-datetime-edit,
+input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"])::-webkit-datetime-edit-fields-wrapper,
+input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"])::-webkit-datetime-edit-year-field,
+input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"])::-webkit-datetime-edit-month-field,
+input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"])::-webkit-datetime-edit-day-field,
+input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"])::-webkit-datetime-edit-hour-field,
+input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"])::-webkit-datetime-edit-minute-field,
+input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"])::-webkit-datetime-edit-second-field,
+input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"])::-webkit-datetime-edit-millisecond-field,
+input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"])::-webkit-datetime-edit-meridiem-field,
+input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"])::-webkit-calendar-picker-indicator {
   padding-block: 0;
 }
 
